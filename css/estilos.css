@@ -1,0 +1,983 @@
+/* ==========================================================
+   AGROPECUARIA MARANATHA - Hoja de estilos
+   Maquetación: CSS Grid y Flexbox (sin tablas ni position absolute)
+   Responsive: escritorio (1200px+), tableta (768px), móvil (360-480px)
+   ========================================================== */
+
+/* ---------- 1. Identidad visual: variables ---------- */
+:root {
+  /* Paleta de 4 colores */
+  --principal: #1e4d2b;   /* verde campo */
+  --secundario: #e0a526;  /* dorado maíz */
+  --fondo: #f7f6f1;       /* crema */
+  --texto: #1c2a21;       /* verde casi negro */
+
+  /* 2 tipografías */
+  --fuente-titulos: "Archivo", Arial, sans-serif;
+  --fuente-texto: "Inter", Arial, sans-serif;
+
+  /* Tonos derivados de la paleta (mezclas de los 4 colores) */
+  --superficie: color-mix(in srgb, var(--fondo) 30%, white);
+  --texto-suave: color-mix(in srgb, var(--texto) 78%, var(--fondo));
+  --borde: color-mix(in srgb, var(--texto) 12%, var(--fondo));
+  --principal-suave: color-mix(in srgb, var(--principal) 12%, var(--fondo));
+  --principal-oscuro: color-mix(in srgb, var(--principal) 75%, black);
+  --acento: color-mix(in srgb, var(--secundario) 45%, var(--texto));
+  --enlace: var(--principal);
+
+  /* Medidas */
+  --radio: 16px;
+  --margen: max(20px, calc((100vw - 1136px) / 2));
+}
+
+/* Modo oscuro (se activa desde js/app.js y se guarda en localStorage) */
+[data-tema="oscuro"] {
+  --fondo: #111813;
+  --texto: #e6ece7;
+  --superficie: color-mix(in srgb, var(--fondo) 88%, white);
+  --principal-suave: color-mix(in srgb, var(--principal) 45%, var(--fondo));
+  --acento: var(--secundario);
+  --enlace: var(--secundario);
+}
+
+/* ---------- 2. Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.15;
+}
+
+a {
+  color: var(--enlace);
+}
+
+button {
+  font: inherit;
+}
+
+/* Texto solo para lectores de pantalla (mantiene la jerarquía h1 > h2 > h3) */
+.solo-lectores {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: -1px;
+}
+
+/* ---------- 3. Layout general con Grid ---------- */
+body {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "encabezado"
+    "navegacion"
+    "contenido"
+    "pie";
+  min-height: 100vh;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ---------- 4. Encabezado ---------- */
+.encabezado {
+  grid-area: encabezado;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px var(--margen);
+  background-color: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.logo-icono {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background-color: var(--principal);
+  color: var(--secundario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-nombre {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.logo-lema {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.encabezado-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-icono {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  background-color: transparent;
+  color: var(--texto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-icono:hover {
+  background-color: var(--principal-suave);
+}
+
+/* Ícono del botón de tema: luna en modo claro, sol en modo oscuro */
+.icono-sol,
+[data-tema="oscuro"] .icono-luna {
+  display: none;
+}
+
+[data-tema="oscuro"] .icono-sol {
+  display: block;
+}
+
+/* El botón hamburguesa solo se ve en móvil */
+.btn-menu {
+  display: none;
+}
+
+/* ---------- 5. Navegación con Flexbox ---------- */
+.navegacion {
+  grid-area: navegacion;
+  background-color: var(--principal);
+  padding: 0 calc(var(--margen) - 20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 16px 20px;
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 3px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.nav-links a:hover {
+  background-color: var(--principal-oscuro);
+}
+
+.nav-links a:focus-visible,
+.nav-links a[aria-current="page"] {
+  color: var(--secundario);
+  border-bottom-color: var(--secundario);
+}
+
+/* ---------- 6. Contenido principal ---------- */
+main {
+  grid-area: contenido;
+  padding: 32px var(--margen) 64px;
+  min-width: 0;
+}
+
+.seccion {
+  margin-bottom: 56px;
+  scroll-margin-top: 80px;
+}
+
+.seccion:last-child {
+  margin-bottom: 0;
+}
+
+.subtitulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--acento);
+  margin-bottom: 8px;
+}
+
+.titulo {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+}
+
+.texto {
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+  max-width: 720px;
+}
+
+/* ---------- 7. Botones ---------- */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-principal {
+  background-color: var(--principal);
+  color: white;
+}
+
+.btn-principal:hover {
+  background-color: var(--principal-oscuro);
+}
+
+.btn-secundario {
+  background-color: var(--secundario);
+  color: #1c2a21;
+}
+
+.btn-borde {
+  border-color: white;
+  color: white;
+}
+
+.btn-borde-principal {
+  border-color: var(--enlace);
+  color: var(--enlace);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* ---------- 8. Portada (imagen + texto superpuestos con Grid) ---------- */
+/* Imagen y texto ocupan la misma celda del grid: no se usa position absolute */
+.portada {
+  display: grid;
+  min-height: 460px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 56px;
+  background-color: var(--principal);
+}
+
+.portada > img,
+.portada-contenido {
+  grid-area: 1 / 1;
+}
+
+.portada > img {
+  width: 100%;
+  height: 0;          /* la imagen no agranda la portada... */
+  min-height: 100%;   /* ...pero llena todo su espacio */
+  object-fit: cover;
+}
+
+.portada-contenido {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px;
+  background-color: color-mix(in srgb, var(--principal) 82%, transparent);
+  color: white;
+}
+
+.portada-contenido .subtitulo {
+  color: var(--secundario);
+}
+
+.portada-contenido h1 {
+  font-size: 3rem;
+  max-width: 680px;
+  margin-bottom: 16px;
+}
+
+.resaltado {
+  color: var(--secundario);
+}
+
+.portada-contenido p {
+  font-size: 1.15rem;
+  max-width: 560px;
+  color: color-mix(in srgb, white 85%, var(--principal));
+}
+
+.portada-interna {
+  min-height: 220px;
+  margin-bottom: 48px;
+}
+
+.portada-interna .portada-contenido h1 {
+  font-size: 2.6rem;
+}
+
+/* ---------- 9. Datos ---------- */
+.datos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  list-style: none;
+}
+
+.dato {
+  background-color: var(--principal);
+  color: color-mix(in srgb, white 85%, var(--principal));
+  border-radius: var(--radio);
+  padding: 24px;
+  font-size: 0.9rem;
+}
+
+.dato strong {
+  display: block;
+  font-family: var(--fuente-titulos);
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 6px;
+  color: var(--secundario);
+}
+
+/* ---------- 10. Galería de tarjetas (Grid) ---------- */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.galeria.tres-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* La tarjeta también es un grid de una celda: imagen, número y etiqueta se apilan */
+.tarjeta {
+  display: grid;
+  height: 240px;
+  border-radius: var(--radio);
+  overflow: hidden;
+  color: white;
+  text-decoration: none;
+  background-color: var(--principal);
+}
+
+.tarjeta > * {
+  grid-area: 1 / 1;
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 0;          /* la foto no agranda la tarjeta (sea cuadrada o vertical)... */
+  min-height: 100%;   /* ...pero la cubre completa como fondo */
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.tarjeta:hover img,
+.tarjeta:focus-visible img {
+  transform: scale(1.08);
+}
+
+.tarjeta.grande {
+  grid-column: span 2;
+  height: 300px;
+}
+
+.numero {
+  align-self: start;
+  justify-self: start;
+  margin: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--secundario);
+  color: #1c2a21;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.etiqueta {
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 18px 18px;
+  background: linear-gradient(transparent, color-mix(in srgb, #1c2a21 92%, transparent));
+}
+
+.etiqueta-titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.etiqueta-texto {
+  font-size: 0.85rem;
+  color: color-mix(in srgb, white 88%, transparent);
+}
+
+/* ---------- 11. Cajas (misión y visión) ---------- */
+.cajas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.cajas.tres {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.caja {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: 28px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.caja:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--principal) 15%, transparent);
+}
+
+.caja-icono {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--principal-suave);
+  color: var(--enlace);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.caja h3 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.caja p {
+  color: var(--texto-suave);
+}
+
+.cita {
+  background-color: var(--principal-suave);
+  border-radius: 18px;
+  padding: 28px 32px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--enlace);
+}
+
+/* ---------- 12. Dos columnas (texto + imagen o video) ---------- */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.dos-columnas > img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 18px;
+  background-color: var(--texto);
+}
+
+.etiqueta-hashtag {
+  display: inline-block;
+  background-color: var(--secundario);
+  color: #1c2a21;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+/* ---------- 13. Productos: listas por categoría ---------- */
+.lista-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.lista-cabecera .texto {
+  margin-bottom: 0;
+}
+
+/* Clase que js/app.js pone a lo que no debe mostrarse al filtrar */
+.oculto {
+  display: none;
+}
+
+.productos-lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.producto {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.producto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--principal) 15%, transparent);
+}
+
+.producto img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background-color: var(--principal-suave);
+}
+
+.producto-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 4px;
+  padding: 16px 18px 18px;
+}
+
+.producto h3 {
+  font-size: 1.05rem;
+}
+
+.producto-presentacion {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.producto-consultar {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.producto-consultar:hover {
+  text-decoration: underline;
+}
+
+.aviso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+  text-align: center;
+  color: var(--texto-suave);
+  border: 1px dashed var(--enlace);
+  border-radius: 18px;
+}
+
+/* ---------- 14. Contacto: sucursales y formulario ---------- */
+.sucursales {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.sucursal {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--principal);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.sucursal h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.sucursal p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  background-color: var(--superficie);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.completo {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background-color: var(--fondo);
+  color: var(--texto);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--principal);
+  box-shadow: 0 0 0 3px var(--principal-suave);
+}
+
+/* Estados de validación (clases puestas por js/app.js) */
+.campo.invalido input,
+.campo.invalido select,
+.campo.invalido textarea {
+  border-color: #c0392b;
+}
+
+.error {
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  color: #c0392b;
+}
+
+[data-tema="oscuro"] .error {
+  color: #ff8a7a;
+}
+
+.form-exito {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background-color: var(--principal-suave);
+  color: var(--enlace);
+  font-weight: 600;
+}
+
+/* ---------- 15. Pie de página ---------- */
+.pie {
+  grid-area: pie;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+  padding: 28px var(--margen);
+  background-color: var(--principal-oscuro);
+  color: color-mix(in srgb, white 85%, var(--principal));
+  font-size: 0.9rem;
+}
+
+.pie strong {
+  color: white;
+}
+
+.pie a {
+  color: inherit;
+  transition: color 0.3s;
+}
+
+.pie a:hover {
+  color: var(--secundario);
+}
+
+.pie-contacto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style: none;
+}
+
+.redes {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+}
+
+.redes a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, white 12%, transparent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.redes a:hover,
+.redes a:focus-visible {
+  background-color: var(--secundario);
+  color: #1c2a21;
+  transform: translateY(-3px);
+}
+
+/* ---------- 16. Botón flotante de WhatsApp ---------- */
+/* position: fixed solo para este botón flotante, no para la estructura */
+.btn-flotante {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s;
+}
+
+.btn-flotante:hover {
+  transform: scale(1.1);
+}
+
+/* ==========================================================
+   17. RESPONSIVE
+   ========================================================== */
+
+/* Escritorio pequeño / tableta horizontal */
+@media (max-width: 1024px) {
+  .galeria,
+  .datos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .productos-lista {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tableta (768px) */
+@media (max-width: 768px) {
+  /* Menú hamburguesa */
+  .btn-menu {
+    display: flex;
+  }
+
+  .navegacion {
+    display: none;
+    position: static;
+    padding: 8px var(--margen);
+  }
+
+  .navegacion.abierto {
+    display: block;
+  }
+
+  .nav-links {
+    flex-direction: column;
+  }
+
+  .nav-links a {
+    border-bottom: 0;
+    border-left: 3px solid transparent;
+    border-radius: 8px;
+  }
+
+  .nav-links a[aria-current="page"] {
+    border-left-color: var(--secundario);
+  }
+
+  .portada {
+    min-height: 380px;
+  }
+
+  .portada-contenido {
+    padding: 40px 32px;
+  }
+
+  .portada-contenido h1 {
+    font-size: 2.4rem;
+  }
+
+  .galeria.tres-col,
+  .cajas.tres,
+  .dos-columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .productos-lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .titulo {
+    font-size: 1.9rem;
+  }
+}
+
+/* Móvil (360px - 480px) */
+@media (max-width: 480px) {
+  .logo-nombre {
+    font-size: 1.05rem;
+  }
+
+  .logo-lema {
+    display: none;
+  }
+
+  .logo-icono {
+    width: 40px;
+    height: 40px;
+  }
+
+  main {
+    padding-top: 20px;
+  }
+
+  .portada {
+    min-height: 0;
+    border-radius: 16px;
+  }
+
+  .portada-contenido {
+    padding: 32px 22px;
+  }
+
+  .portada-contenido h1,
+  .portada-interna .portada-contenido h1 {
+    font-size: 1.85rem;
+  }
+
+  .portada-contenido p {
+    font-size: 1rem;
+  }
+
+  .titulo {
+    font-size: 1.6rem;
+  }
+
+  .galeria,
+  .cajas,
+  .sucursales,
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta,
+  .tarjeta.grande {
+    grid-column: auto;
+    height: 220px;
+  }
+
+  .dato {
+    padding: 18px;
+  }
+
+  .dato strong {
+    font-size: 2rem;
+  }
+
+  .formulario {
+    padding: 22px;
+  }
+
+  .productos-lista {
+    gap: 12px;
+  }
+
+  .producto-info {
+    padding: 12px;
+  }
+
+  .pie {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 100px; /* espacio para el botón flotante */
+  }
+}
