@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agropecuaria Maranatha: insumos agrícolas, veterinarios y asesoría técnica en Copán, Honduras.">
+    <title>Productos | Agropecuaria Maranatha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="icon" href="img/logo.ico">
+    <script src="js/app.js"></script>
+</head>
+<body>
+    <!-- ===== ENCABEZADO ===== -->
+    <header class="encabezado">
+        <a href="index.html" class="logo" aria-label="Agropecuaria Maranatha, ir al inicio">
+            <span class="logo-icono"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 5.5z"/></svg></span>
+            <span class="logo-texto">
+                <span class="logo-nombre">Agropecuaria Maranatha</span>
+                <span class="logo-lema">Brindando soluciones al agricultor</span>
+            </span>
+        </a>
+        <div class="encabezado-acciones">
+            <button type="button" class="btn-icono" id="btn-tema" aria-label="Activar modo oscuro">
+                <svg class="icono-luna" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="icono-sol" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+            </button>
+            <button type="button" class="btn-icono btn-menu" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== NAVEGACIÓN ===== -->
+    <nav class="navegacion" id="menu-principal" aria-label="Menú principal">
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="productos.html" aria-current="page">Productos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main>
+        <section class="portada portada-interna">
+            <img src="img/banners/productos.jpg" alt="Bodega con sacos de fertilizante y concentrado">
+            <div class="portada-contenido">
+                <p class="subtitulo">Productos</p>
+                <h1>Diez líneas de productos para tu finca</h1>
+                <p>Elige una categoría para ver sus productos.</p>
+            </div>
+        </section>
+
+        <!-- Categorías: al hacer clic se filtra la lista (js/app.js) -->
+        <section class="seccion" id="categorias" aria-labelledby="titulo-categorias">
+            <h2 id="titulo-categorias" class="titulo">Categorías</h2>
+            <div class="galeria">
+                <a href="#higiene" class="tarjeta">
+                    <img src="img/categorias/higiene.jpg" alt="Categoría Higiene y Seguridad Laboral">
+                    <span class="numero">01</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Higiene y Seguridad Laboral</span>
+                        <span class="etiqueta-texto">Equipo de protección para el trabajo en campo.</span>
+                    </span>
+                </a>
+                <a href="#fertilizantes" class="tarjeta">
+                    <img src="img/categorias/fertilizantes.jpg" alt="Categoría Fertilizantes">
+                    <span class="numero">02</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Fertilizantes</span>
+                        <span class="etiqueta-texto">Nutrición para el suelo y tus cultivos.</span>
+                    </span>
+                </a>
+                <a href="#herbicidas" class="tarjeta">
+                    <img src="img/categorias/herbicidas.jpg" alt="Categoría Herbicidas">
+                    <span class="numero">03</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Herbicidas</span>
+                        <span class="etiqueta-texto">Control de malezas en café, granos y pastos.</span>
+                    </span>
+                </a>
+                <a href="#insecticidas" class="tarjeta">
+                    <img src="img/categorias/insecticidas.jpg" alt="Categoría Insecticidas">
+                    <span class="numero">04</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Insecticidas</span>
+                        <span class="etiqueta-texto">Protección contra plagas de insectos.</span>
+                    </span>
+                </a>
+                <a href="#foliares" class="tarjeta">
+                    <img src="img/categorias/foliares.jpg" alt="Categoría Foliares">
+                    <span class="numero">05</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Foliares</span>
+                        <span class="etiqueta-texto">Nutrientes de aplicación directa a la hoja.</span>
+                    </span>
+                </a>
+                <a href="#fungicidas" class="tarjeta">
+                    <img src="img/categorias/fungicidas.jpg" alt="Categoría Fungicidas">
+                    <span class="numero">06</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Fungicidas</span>
+                        <span class="etiqueta-texto">Prevención y control de enfermedades.</span>
+                    </span>
+                </a>
+                <a href="#veterinarios" class="tarjeta">
+                    <img src="img/categorias/veterinarios.jpg" alt="Categoría Productos Veterinarios">
+                    <span class="numero">07</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Productos Veterinarios</span>
+                        <span class="etiqueta-texto">Salud y cuidado para tu ganado.</span>
+                    </span>
+                </a>
+                <a href="#concentrados" class="tarjeta">
+                    <img src="img/categorias/concentrados.jpg" alt="Categoría Concentrados">
+                    <span class="numero">08</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Concentrados</span>
+                        <span class="etiqueta-texto">Alimento balanceado para animales.</span>
+                    </span>
+                </a>
+                <a href="#empaques" class="tarjeta grande">
+                    <img src="img/categorias/empaques.jpg" alt="Categoría Empaques y Otros">
+                    <span class="numero">09</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Empaques y Otros</span>
+                        <span class="etiqueta-texto">Sacos, empaques y artículos varios.</span>
+                    </span>
+                </a>
+                <a href="#equipo" class="tarjeta grande">
+                    <img src="img/categorias/equipo.jpg" alt="Categoría Equipo Agrícola">
+                    <span class="numero">10</span>
+                    <span class="etiqueta">
+                        <span class="etiqueta-titulo">Equipo Agrícola</span>
+                        <span class="etiqueta-texto">Bombas, herramientas y equipo de trabajo.</span>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Lista: Higiene y Seguridad Laboral -->
+        <section class="seccion lista-categoria" id="higiene" aria-labelledby="titulo-higiene">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-higiene" class="titulo">Higiene y Seguridad Laboral</h2>
+                    <p class="texto">16 productos · Equipo de protección para el trabajo en campo.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="productos-lista">
+                <article class="producto">
+                    <img src="img/productos/higiene/gorros-blancos-y-azules.jpg" alt="Gorros Blancos y Azules" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Gorros Blancos y Azules</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/redecillas-negras.jpg" alt="Redecillas Negras" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Redecillas Negras</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/mascarillas-conicas.jpg" alt="Mascarillas Cónicas" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Mascarillas Cónicas</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/mascarillas-rectangulares.jpg" alt="Mascarillas Rectangulares" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Mascarillas Rectangulares</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/mascarillas-kn95.jpg" alt="Mascarillas KN95" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Mascarillas KN95</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/guantes-de-latex.jpg" alt="Guantes de Látex" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Guantes de Látex</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/guantes-de-nitrilo.jpg" alt="Guantes de Nitrilo" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Guantes de Nitrilo</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/guantes-de-polietileno.jpg" alt="Guantes de Polietileno" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Guantes de Polietileno</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/batas.jpg" alt="Batas" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Batas</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/desinfectante-spray.jpg" alt="Desinfectante Spray" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Desinfectante Spray</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/delantales-pvc.jpg" alt="Delantales PVC" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Delantales PVC</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/overoles.jpg" alt="Overoles" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Overoles</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/lentes-de-seguridad.jpg" alt="Lentes de Seguridad" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Lentes de Seguridad</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/cubre-zapatos.jpg" alt="Cubre Zapatos" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Cubre Zapatos</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/botas-de-hule.jpg" alt="Botas de Hule" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Botas de Hule</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/higiene/termometro.jpg" alt="Termómetro" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Termómetro</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Lista: Fertilizantes -->
+        <section class="seccion lista-categoria" id="fertilizantes" aria-labelledby="titulo-fertilizantes">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-fertilizantes" class="titulo">Fertilizantes</h2>
+                    <p class="texto">9 productos · Nutrición para el suelo y tus cultivos.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="productos-lista">
+                <article class="producto">
+                    <img src="img/productos/fertilizantes/yara.jpg" alt="YARA" loading="lazy">
+                    <div class="producto-info">
+                        <h3>YARA</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/fertilizantes/cafetalera-plus.jpg" alt="Cafetalera Plus" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Cafetalera Plus</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/fertilizantes/fastrac-plantia.jpg" alt="Fastrac Plantia" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Fastrac Plantia</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/fertilizantes/fastrac-produccion.jpg" alt="Fastrac Producción" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Fastrac Producción</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/fertilizantes/urea.jpg" alt="Urea" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Urea</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/fertilizantes/18-46-0.jpg" alt="18-46-0" loading="lazy">
+                    <div class="producto-info">
+                        <h3>18-46-0</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/fertilizantes/kcl.jpg" alt="KCL" loading="lazy">
+                    <div class="producto-info">
+                        <h3>KCL</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/fertilizantes/topper-10.jpg" alt="Topper 10" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Topper 10</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/fertilizantes/sulfato.jpg" alt="Sulfato" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Sulfato</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Lista: Herbicidas -->
+        <section class="seccion lista-categoria" id="herbicidas" aria-labelledby="titulo-herbicidas">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-herbicidas" class="titulo">Herbicidas</h2>
+                    <p class="texto">3 productos · Control de malezas en café, granos y pastos.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="productos-lista">
+                <article class="producto">
+                    <img src="img/productos/herbicidas/roundup-it.jpg" alt="RoundUp It" loading="lazy">
+                    <div class="producto-info">
+                        <h3>RoundUp It</h3>
+                        <p class="producto-presentacion">3.5 Lt</p>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/herbicidas/glifoone.jpg" alt="Glifoone" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Glifoone</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/herbicidas/paraqone.jpg" alt="Paraqone" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Paraqone</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Lista: Insecticidas -->
+        <section class="seccion lista-categoria" id="insecticidas" aria-labelledby="titulo-insecticidas">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-insecticidas" class="titulo">Insecticidas</h2>
+                    <p class="texto">4 productos · Protección contra plagas de insectos.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="productos-lista">
+                <article class="producto">
+                    <img src="img/productos/insecticidas/engeo.jpg" alt="Engeo" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Engeo</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/insecticidas/clorpirifos.jpg" alt="Clorpirifos" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Clorpirifos</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/insecticidas/zipper.jpg" alt="Zipper" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Zipper</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/insecticidas/malathion.jpg" alt="Malathion" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Malathion</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Lista: Foliares -->
+        <section class="seccion lista-categoria" id="foliares" aria-labelledby="titulo-foliares">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-foliares" class="titulo">Foliares</h2>
+                    <p class="texto">6 productos · Nutrientes de aplicación directa a la hoja.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="productos-lista">
+                <article class="producto">
+                    <img src="img/productos/foliares/maxigrow.jpg" alt="Maxigrow" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Maxigrow</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/foliares/foltron-plus.jpg" alt="Foltron Plus" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Foltron Plus</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/foliares/biozyme-tf.jpg" alt="Biozyme TF" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Biozyme TF</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/foliares/fosfacel.jpg" alt="Fosfacel" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Fosfacel</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/foliares/agro-k.jpg" alt="Agro-K" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Agro-K</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/foliares/fertiplant.jpg" alt="Fertiplant" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Fertiplant</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Lista: Fungicidas -->
+        <section class="seccion lista-categoria" id="fungicidas" aria-labelledby="titulo-fungicidas">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-fungicidas" class="titulo">Fungicidas</h2>
+                    <p class="texto">Prevención y control de enfermedades.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="aviso">
+                <p>Estamos actualizando esta categoría. Consulta los productos disponibles en tu sucursal más cercana.</p>
+                <a href="contacto.html" class="btn btn-principal">Contáctanos</a>
+            </div>
+        </section>
+
+        <!-- Lista: Productos Veterinarios -->
+        <section class="seccion lista-categoria" id="veterinarios" aria-labelledby="titulo-veterinarios">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-veterinarios" class="titulo">Productos Veterinarios</h2>
+                    <p class="texto">20 productos · Salud y cuidado para tu ganado.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="productos-lista">
+                <article class="producto">
+                    <img src="img/productos/veterinarios/fosfoton.jpg" alt="Fosfoton" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Fosfoton</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/adecto.jpg" alt="Adecto" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Adecto</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/vitacel.jpg" alt="Vitacel" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Vitacel</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/dectomax.jpg" alt="Dectomax" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Dectomax</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/emicina.jpg" alt="Emicina" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Emicina</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/servimec.jpg" alt="Servimec" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Servimec</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/calfon.jpg" alt="Calfon" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Calfon</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/catosal.jpg" alt="Catosal" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Catosal</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/pecutrin.jpg" alt="Pecutrin" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Pecutrin</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/ivermectina-1.jpg" alt="Ivermectina 1%" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Ivermectina 1%</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/inflacor.jpg" alt="Inflacor" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Inflacor</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/penicilina.jpg" alt="Penicilina" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Penicilina</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/fulminado.jpg" alt="Fulminado" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Fulminado</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/clordelin-v.jpg" alt="Clordelin V" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Clordelin V</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/univit-12.jpg" alt="Univit 12" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Univit 12</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/hepa-13.jpg" alt="Hepa 13" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Hepa 13</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/beviplex.jpg" alt="Beviplex" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Beviplex</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/crecedor.jpg" alt="Crecedor" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Crecedor</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/boldena-50.jpg" alt="Boldena 50" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Boldena 50</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/veterinarios/masticilin.jpg" alt="Masticilin" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Masticilin</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Lista: Concentrados -->
+        <section class="seccion lista-categoria" id="concentrados" aria-labelledby="titulo-concentrados">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-concentrados" class="titulo">Concentrados</h2>
+                    <p class="texto">17 productos · Alimento balanceado para animales.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="productos-lista">
+                <article class="producto">
+                    <img src="img/productos/concentrados/pollo-inicio-especial.jpg" alt="Pollo Inicio Especial" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Pollo Inicio Especial</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/pollo-final-especial.jpg" alt="Pollo Final Especial" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Pollo Final Especial</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/impulsor-ecoplus.jpg" alt="Impulsor Ecoplus" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Impulsor Ecoplus</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/lechera-16.jpg" alt="Lechera 16%" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Lechera 16%</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/lechera-20.jpg" alt="Lechera 20%" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Lechera 20%</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/lechera-22.jpg" alt="Lechera 22%" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Lechera 22%</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/ternero-0-6-meses.jpg" alt="Ternero 0-6 Meses" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Ternero 0-6 Meses</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/ternero-6-12-meses.jpg" alt="Ternero 6-12 Meses" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Ternero 6-12 Meses</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/cerdo-inicio-especial.jpg" alt="Cerdo Inicio Especial" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Cerdo Inicio Especial</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/cerdo-crecimiento.jpg" alt="Cerdo Crecimiento" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Cerdo Crecimiento</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/cerdo-desarrollo.jpg" alt="Cerdo Desarrollo" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Cerdo Desarrollo</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/cerdo-final-especial.jpg" alt="Cerdo Final Especial" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Cerdo Final Especial</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/cerdo-final-eco.jpg" alt="Cerdo Final Eco" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Cerdo Final Eco</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/pollita-alfa.jpg" alt="Pollita Alfa" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Pollita Alfa</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/cerda-lactancia.jpg" alt="Cerda Lactancia" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Cerda Lactancia</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/cerda-gestacion.jpg" alt="Cerda Gestación" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Cerda Gestación</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/concentrados/caballo-especial.jpg" alt="Caballo Especial" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Caballo Especial</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Lista: Empaques y Otros -->
+        <section class="seccion lista-categoria" id="empaques" aria-labelledby="titulo-empaques">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-empaques" class="titulo">Empaques y Otros</h2>
+                    <p class="texto">7 productos · Sacos, empaques y artículos varios.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="productos-lista">
+                <article class="producto">
+                    <img src="img/productos/empaques/stretch-film-fleje-manual.jpg" alt="Stretch Film / Fleje Manual" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Stretch Film / Fleje Manual</h3>
+                        <p class="producto-presentacion">Transparente y negro</p>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/empaques/tape-transparente.jpg" alt="Tape Transparente" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Tape Transparente</h3>
+                        <p class="producto-presentacion">2x100, 2x200 y 3x100 yds</p>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/empaques/tape-cafe.jpg" alt="Tape Café" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Tape Café</h3>
+                        <p class="producto-presentacion">2x100, 2x200 y 3x100 yds</p>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/empaques/masking-tape.jpg" alt="Masking Tape" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Masking Tape</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/empaques/tape-estacionario.jpg" alt="Tape Estacionario" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Tape Estacionario</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/empaques/dispensadores-de-tape.jpg" alt="Dispensadores de Tape" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Dispensadores de Tape</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/empaques/dispensadores-de-fleje-stretch.jpg" alt="Dispensadores de Fleje / Stretch" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Dispensadores de Fleje / Stretch</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Lista: Equipo Agrícola -->
+        <section class="seccion lista-categoria" id="equipo" aria-labelledby="titulo-equipo">
+            <header class="lista-cabecera">
+                <div>
+                    <h2 id="titulo-equipo" class="titulo">Equipo Agrícola</h2>
+                    <p class="texto">2 productos · Bombas, herramientas y equipo de trabajo.</p>
+                </div>
+                <a href="#categorias" class="btn btn-borde-principal">← Todas las categorías</a>
+            </header>
+            <div class="productos-lista">
+                <article class="producto">
+                    <img src="img/productos/equipo/despulpadores-eterna.jpg" alt="Despulpadores Eterna" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Despulpadores Eterna</h3>
+                        <p class="producto-presentacion">2 ½ y 3 chorros</p>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+                <article class="producto">
+                    <img src="img/productos/equipo/picadora-de-zacate.jpg" alt="Picadora de Zacate" loading="lazy">
+                    <div class="producto-info">
+                        <h3>Picadora de Zacate</h3>
+                        <a href="contacto.html#formulario" class="producto-consultar">Consultar precio →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== PIE DE PÁGINA ===== -->
+    <footer class="pie">
+        <p><strong>Agropecuaria Maranatha</strong> &copy; 2026. Todos los derechos reservados.</p>
+        <ul class="pie-contacto">
+            <li><a href="mailto:inversionesmaranathahn@gmail.com">inversionesmaranathahn@gmail.com</a></li>
+            <li>Tel. +504 9491-3958</li>
+        </ul>
+        <ul class="redes">
+            <li><a href="https://www.facebook.com/maranathasrc" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-8h3l.5-4H14V7.5c0-1.1.4-1.9 2-1.9h1.7V2.2C17.2 2.1 16 2 14.6 2 11.8 2 10 3.7 10 6.8V10H7v4h3v8z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/agromaranatha/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a></li>
+            <li><a href="https://www.tiktok.com/@agromaranatha" target="_blank" rel="noopener" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.5V9.7a5.7 5.7 0 0 0-6.5 5.6 5.7 5.7 0 0 0 5.8 5.7 5.7 5.7 0 0 0 5.7-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/></svg></a></li>
+        </ul>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp (reemplazar 504XXXXXXXX por el número real) -->
+    <a href="https://wa.me/50494913958" class="btn-flotante" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>
+    </a>
+</body>
+</html>
