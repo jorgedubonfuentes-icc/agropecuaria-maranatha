@@ -1,11 +1,10 @@
-
 const CLAVE_TEMA = "maranatha-tema";
 
 function leerTemaGuardado() {
   try {
     return localStorage.getItem(CLAVE_TEMA);
   } catch (error) {
-    return null; 
+    return null;
   }
 }
 
@@ -43,8 +42,7 @@ function iniciarTema() {
     aplicarTema(nuevoTema);
     try {
       localStorage.setItem(CLAVE_TEMA, nuevoTema);
-    } catch (error) {
-    }
+    } catch (error) {}
     actualizarEtiqueta();
   });
 }
@@ -67,7 +65,6 @@ function iniciarMenu() {
     boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
   });
 
-  // Cerrar al elegir una opción o al presionar Escape
   menu.querySelectorAll("a").forEach((enlace) => enlace.addEventListener("click", cerrar));
   document.addEventListener("keydown", (evento) => {
     if (evento.key === "Escape" && menu.classList.contains("abierto")) {
@@ -76,7 +73,6 @@ function iniciarMenu() {
     }
   });
 
-  // Si la pantalla vuelve a ser grande, el menú queda en su estado normal
   window.addEventListener("resize", () => {
     if (window.innerWidth > 768) cerrar();
   });
@@ -93,7 +89,6 @@ function iniciarFiltroProductos() {
     const elegida = document.getElementById(id);
     const hayCategoria = elegida && elegida.classList.contains("lista-categoria");
 
-    // Muestra la lista elegida y oculta las demás; sin elección, muestra las tarjetas
     listas.forEach((lista) => lista.classList.toggle("oculto", lista !== elegida));
     categorias.classList.toggle("oculto", hayCategoria);
 
@@ -107,14 +102,15 @@ function iniciarFiltroProductos() {
   window.addEventListener("hashchange", mostrar);
 }
 
-/* ---------- 4. Validación del formulario ---------- */
+/* ---------- 4. Validación y envío del formulario a Web3Forms ---------- */
 function iniciarFormulario() {
   const formulario = document.getElementById("form-contacto");
   if (!formulario) return;
 
   const exito = document.getElementById("form-exito");
+  const error = document.getElementById("form-error");
+  const btnEnviar = document.getElementById("btn-enviar");
 
-  // Reglas: cada campo devuelve un mensaje de error o "" si está bien
   const reglas = {
     nombre: (valor) => {
       if (valor === "") return "Escribe tu nombre.";
@@ -129,7 +125,7 @@ function iniciarFormulario() {
       return "";
     },
     correo: (valor) => {
-      if (valor === "") return ""; // es opcional
+      if (valor === "") return "";
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor)) return "Escribe un correo válido, por ejemplo nombre@gmail.com.";
       return "";
     },
@@ -151,44 +147,58 @@ function iniciarFormulario() {
     return mensaje === "";
   };
 
-  // Después del primer intento, se valida mientras la persona escribe
   let intentado = false;
   Object.keys(reglas).forEach((nombre) => {
     const control = formulario.elements[nombre];
     control.addEventListener("blur", () => validarCampo(nombre));
     control.addEventListener("input", () => {
       if (intentado) validarCampo(nombre);
-      exito.hidden = true;
+      if (exito) exito.hidden = true;
+      if (error) error.hidden = true;
     });
   });
 
-  formulario.addEventListener("submit", (evento) => {
+  formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     intentado = true;
 
     const resultados = Object.keys(reglas).map(validarCampo);
     if (resultados.includes(false)) {
-      // Lleva el foco al primer campo con error
       formulario.querySelector(".invalido input, .invalido select, .invalido textarea").focus();
       return;
     }
 
-    // Todo correcto: se arma el correo con los datos y se abre el cliente de correo
-    const datos = new FormData(formulario);
-    const cuerpo = [
-      `Nombre: ${datos.get("nombre")}`,
-      `Teléfono: ${datos.get("telefono")}`,
-      `Correo: ${datos.get("correo") || "No indicado"}`,
-      `Sucursal: ${datos.get("sucursal")}`,
-      "",
-      datos.get("mensaje"),
-    ].join("\n");
-    const asunto = `Consulta desde el sitio web - ${datos.get("nombre")}`;
+    // Ocultar mensajes previos y deshabilitar botón
+    if (exito) exito.hidden = true;
+    if (error) error.hidden = true;
+    if (btnEnviar) {
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Enviando...";
+    }
 
-    exito.hidden = false;
-    formulario.reset();
-    intentado = false;
-    window.location.href =
-      `mailto:inversionesmaranathahn@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    try {
+      const datos = new FormData(formulario);
+      const respuesta = await fetch(formulario.action, {
+        method: "POST",
+        body: datos,
+        headers: { Accept: "application/json" },
+      });
+      const resultado = await respuesta.json();
+
+      if (resultado.success) {
+        if (exito) exito.hidden = false;
+        formulario.reset();
+        intentado = false;
+      } else {
+        if (error) error.hidden = false;
+      }
+    } catch (err) {
+      if (error) error.hidden = false;
+    } finally {
+      if (btnEnviar) {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Enviar mensaje";
+      }
+    }
   });
 }
